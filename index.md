@@ -501,14 +501,6 @@ Fuentes consultadas: las de las entregas 1 y 2 (secciones 1 a 6) y las oficiales
 
 Entrega 1: se usó Claude (Anthropic) como apoyo para identificar las entidades fuertes y débiles del modelo y la búsqueda de citas para la problemática.
 
-Entrega 2: se usó Claude (Anthropic) para proponer las reglas R07 a R10, redactar los subprogramas de 04_procedimientos.sql y 05_funciones.sql, los cursores de 06_cursores.sql y los casos de prueba, calcular los resultados esperados con 02_datos.sql antes de ejecutar, completar 02_datos.sql y elaborar un borrador de las secciones 3, 5, 6 y 11. Con autorización del grupo, Claude ejecutó 00 a 06 en el workspace del grupo y tomó las capturas.
-
-Entrega 3: se usó Claude (Anthropic) para diseñar y redactar 08_paquete.sql, 09_disparadores.sql, 10_pruebas.sql y la carpeta postgres/, calcular los resultados esperados con 02_datos.sql antes de ejecutar, probar el disparador portado en PostgreSQL (PGlite) y redactar un borrador de las secciones 8 a 14, del README.md y del index.md.
-
-Con autorización del grupo, Claude ejecutó 08, 09 y 10_pruebas.sql en el workspace del grupo desde el navegador (Database Actions) y copió a la matriz y a los recuadros E2 a E5 la salida observada.
-
-El grupo revisó el código y los textos, ejecutó 00 a 10 en orden en SQL Scripts, tomó las capturas, publicó el repositorio y el manual en GitHub Pages y revisó las fuentes citadas.
-
 ## 14 · Limitaciones <small>(F)</small>
 
 **Lo que no se completó, su causa técnica y el siguiente paso (50 a 100 palabras)**
