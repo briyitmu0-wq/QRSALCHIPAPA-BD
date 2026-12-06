@@ -1,4 +1,4 @@
-# com32-gNN · Max Gordo's · QRFoodie
+# com32· Max Gordo's · QRFoodie
 
 Proyecto integrador de COM32 Programación en Base de Datos (2026-III), Institución Universitaria de Barranquilla.
 Docente: Kevin Erney De Alba Pomárico.
@@ -27,9 +27,6 @@ En **SQL Workshop > SQL Scripts**, en el mismo workspace y en este orden:
 | 9 | `scripts/09_disparadores.sql` | Tabla `auditoria` y disparadores `trg_pedido_validar` y `trg_pedido_auditar` |
 | 10 | `scripts/10_pruebas.sql` | Casos T01 a T06 y verificaciones V1 a V8; el error PLS-00302 del final (V3) es el esperado |
 
-`07_permisos.sql` no forma parte de la entrega; la numeración se conserva.
-`10_pruebas.sql` se ejecuta una sola vez después de 00 a 09 (T04 a T06 hacen COMMIT). Para repetirlo, ejecutar otra vez 00 a 10.
-
 ## PostgreSQL (portabilidad, opcional)
 
 En el SQL Editor de Supabase o en el laboratorio NestJS con PGlite:
@@ -48,5 +45,3 @@ img/                imágenes del manual
 scripts/            00 a 06 y 08 a 10 (los mismos del ZIP entregado)
 postgres/           disparador de validación portado a PostgreSQL
 ```
-
-El repositorio no contiene contraseñas, claves de Supabase ni cadenas de conexión.
