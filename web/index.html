@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Max Gordos · Pide en línea</title>
+<meta name="claude:search" content="Página de pedidos en línea para Max Gordo’s, restaurante de comidas rápidas de Barranquilla. Muestra el menú por categorías (salchipapas, hamburguesas, patacones, chuzos), un carrito y arma el pedido para WhatsApp según sea en el local, para llevar o a domicilio. Estilo de stickers, parecido a un menú digital de OlaClick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff3c4;--ink:#0d1033;--blue:#2438ff;--yel:#ffd23f;--pink:#ff3d7f;--card:#fff;--page:var(--bg);--txt:var(--ink);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b1140;--txt:#fff3c4}}
+:root[data-theme="dark"]{--page:#0b1140;--txt:#fff3c4}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--page);color:var(--txt);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:28px 18px 40px;border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
+.hero h1{font:400 clamp(44px,13vw,88px)/.92 "Bowlby One",Impact,sans-serif;margin:0;color:var(--yel);text-shadow:4px 4px 0 var(--pink),7px 7px 0 var(--ink);letter-spacing:.5px}
+.hero p{max-width:34ch;margin:18px 0 20px;font-size:18px}
+.big{position:absolute;right:-14px;bottom:-26px;font-size:150px;transform:rotate(-12deg);opacity:.95;pointer-events:none}
+.svc{display:flex;gap:8px;flex-wrap:wrap}
+.svc button,.cats button{border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.svc button[aria-pressed=true],.cats button[aria-pressed=true]{background:var(--yel);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mesa{display:none;margin-top:14px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;width:max-content;max-width:100%}
+.cats{position:sticky;top:0;z-index:5;background:var(--page);padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;display:flex;gap:8px;overflow-x:auto;border-bottom:3px solid var(--ink)}
+.cats button{white-space:nowrap;padding:6px 14px}
+main{padding:8px 14px 0;max-width:1000px;margin:0 auto}
+h2{font:400 30px/1 "Bowlby One",Impact,sans-serif;margin:30px 0 14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:20px 20px 20px 4px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.art{height:96px;display:grid;place-items:center;font-size:56px;border-bottom:3px solid var(--ink);position:relative}
+.tag{position:absolute;left:10px;top:10px;font:700 13px "DM Sans";background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;transform:rotate(-4deg)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.body h3{margin:0;font-size:19px;line-height:1.15}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:400 22px "Bowlby One",Impact,sans-serif}
+.add{background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.add[disabled]{background:#ccc;color:#555;cursor:not-allowed;box-shadow:none}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border:3px solid var(--ink);border-radius:10px;background:var(--yel);font-weight:700;font-size:18px;line-height:1;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none}
+.bar button{pointer-events:auto;display:flex;justify-content:space-between;width:100%;max-width:620px;margin:0 auto;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 18px;font-weight:700;font-size:18px;box-shadow:5px 5px 0 var(--ink)}
+.bar button[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(13,16,51,.6);display:none}
+.sheet.on{display:block}
+.panel{position:absolute;right:0;bottom:0;top:0;width:min(480px,100%);background:#fff;color:var(--ink);border-left:4px solid var(--ink);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;transition:transform .25s}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}}
+.panel h2{margin:0 0 12px;font-size:26px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed #bbb}
+.line b{display:block}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;border:3px solid var(--ink);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+.total{display:flex;justify-content:space-between;font:400 24px "Bowlby One",Impact,sans-serif;margin:16px 0}
+.go,.sec{display:block;width:100%;text-align:center;text-decoration:none;border:3px solid var(--ink);border-radius:14px;padding:12px;font-weight:700;font-size:17px;box-shadow:4px 4px 0 var(--ink);margin-top:10px}
+.go{background:var(--blue);color:#fff}.sec{background:var(--yel);color:var(--ink)}
+pre{white-space:pre-wrap;background:#f1f1f1;border:2px solid var(--ink);border-radius:10px;padding:10px;font-size:13px;overflow-x:auto}
+.err{color:#c00018;font-weight:700;margin:8px 0 0;min-height:1em}
+.empty{padding:24px 0;font-weight:600}
+footer{padding:30px 14px 10px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>MAX<br>GORDOS</h1>
+  <p>Especialistas en hacer gorditos felices. Escoge, arma tu pedido y lo recibimos por WhatsApp.</p>
+  <div class="svc" id="svc" role="group" aria-label="Tipo de servicio"></div>
+  <div class="mesa" id="mesaTag"></div>
+  <div class="big" aria-hidden="true">🍔</div>
+</header>
+<nav class="cats" id="cats" aria-label="Categorías"></nav>
+<main id="menu"></main>
+<footer>Proyecto COM32 · Institución Universitaria de Barranquilla</footer>
+<div class="bar"><button id="open" hidden><span id="cnt"></span><span id="sum"></span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="panel" id="panel"></div></div>
+
+<script>
+const WA = "573000000000"; // cambia por el WhatsApp del negocio
+const CATS = [
+  {k:"SALCHIPAPA",l:"Salchipapas",e:"🌭",c:"#ffd23f"},
+  {k:"HAMBURGUESA",l:"Hamburguesas",e:"🍔",c:"#ff9ec0"},
+  {k:"PATACONAZO",l:"Patacones",e:"🍌",c:"#b8f0a0"},
+  {k:"CHUZO",l:"Chuzos",e:"🍢",c:"#9fd8ff"},
+  {k:"PAPA-COM",l:"Papa-Com",e:"🥔",c:"#ffc27a"}
+];
+// [id_producto, nombre, categoria, precio, destacado, disponible] · tomados de 02_datos.sql
+let P = [
+[1,'Papa-Com Especial','PAPA-COM',50000,1,1],[2,'Maxipapa-Com','PAPA-COM',48000,0,1],
+[3,'Patacon Especial Max Gordo\'s','PATACONAZO',46000,1,1],[4,'Patacón Mixto','PATACONAZO',40000,0,1],
+[5,'Patacon de Pollo','PATACONAZO',30000,0,1],[6,'Patacon Suizo','PATACONAZO',28000,0,1],
+[7,'Chuzo Especial Max Gordo\'s','CHUZO',52000,1,1],[8,'Chuzo Mister Gordos','CHUZO',42000,0,1],
+[9,'Chuzo MaxPorky','CHUZO',40000,0,1],[10,'Chuzo Mixto','CHUZO',40000,0,1],[11,'Chuzo de Pollo','CHUZO',32000,0,1],
+[12,'Jumbo Familiar','SALCHIPAPA',108000,0,0],[13,'Gordos Grille','SALCHIPAPA',76000,0,1],
+[14,'Maxitodo Especial','SALCHIPAPA',75000,0,1],[15,'Miti-Miti','SALCHIPAPA',64000,0,1],
+[16,'Salchimixta Gold','SALCHIPAPA',54000,1,1],[17,'Especial Max Gordos','SALCHIPAPA',50000,1,1],
+[18,'Sweet Bacon','HAMBURGUESA',42000,1,1],[19,'Hamburguesa Gourmet','HAMBURGUESA',38000,1,1],
+[20,'Hamburguesa Porky Burger','HAMBURGUESA',32000,0,1],[21,'Hamburguesa La Lider','HAMBURGUESA',30000,0,1],
+[22,'Hamburguesa Mega Gorda','HAMBURGUESA',28000,0,1]
+].map(a=>({id:a[0],n:a[1],c:a[2],p:a[3],f:!!a[4],d:!!a[5]}));
+const SVC = {local:"En el local", llevar:"Para llevar", domicilio:"A domicilio"};
+const PAGO = ["EFECTIVO","TARJETA","NEQUI","DAVIPLATA"];
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("es-CO");
+const cart = {}; let pedidoId = null, svc = "local", mesa = "", filter = "ALL", view = "cart";
+const form = {nombre:"",dir:"",pago:"EFECTIVO",obs:""};
+
+function el(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const ev in a.on)e.addEventListener(ev,a.on[ev]);else if(x==="text")e.textContent=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>e.append(c));return e}
+
+function renderTop(){
+  const s=$("#svc");s.replaceChildren(...Object.entries(SVC).map(([k,l])=>el("button",{type:"button","aria-pressed":svc===k,text:l,on:{click:()=>{svc=k;renderTop();renderBar()}}})));
+  const m=$("#mesaTag");m.style.display=(svc==="local"&&mesa)?"block":"none";m.textContent="Estás en la mesa "+mesa+". Pedimos directo a tu mesa.";
+  const c=$("#cats");
+  const opts=[["ALL","Todo"],["FAV","Favoritos"],...CATS.map(x=>[x.k,x.e+" "+x.l])];
+  c.replaceChildren(...opts.map(([k,l])=>el("button",{type:"button","aria-pressed":filter===k,text:l,on:{click:()=>{filter=k;renderTop();renderMenu();window.scrollTo({top:$(".hero").offsetHeight,behavior:"auto"})}}})));
+}
+function renderMenu(){
+  const out=[];
+  CATS.forEach(cat=>{
+    let items=P.filter(p=>p.c===cat.k);
+    if(filter==="FAV")items=items.filter(p=>p.f);
+    else if(filter!=="ALL"&&filter!==cat.k)items=[];
+    if(!items.length)return;
+    out.push(el("h2",{text:cat.l}),el("div",{class:"grid"},items.map(p=>card(p,cat))));
+  });
+  if(!out.length)out.push(el("p",{class:"empty",text:"No hay productos en esta categoría. Prueba con otra."}));
+  $("#menu").replaceChildren(...out);
+}
+function card(p,cat){
+  const q=cart[p.id]||0;
+  const act=!p.d?el("button",{class:"add",disabled:"",text:"Agotado"}):q?
+    el("div",{class:"qty"},el("button",{"aria-label":"Quitar uno",text:"−",on:{click:()=>chg(p.id,-1)}}),el("b",{text:q}),el("button",{"aria-label":"Agregar uno",text:"+",on:{click:()=>chg(p.id,1)}})):
+    el("button",{class:"add",text:"Agregar",on:{click:()=>chg(p.id,1)}});
+  return el("article",{class:"card"},
+    el("div",{class:"art",style:"background:"+cat.c},cat.e,p.f?el("span",{class:"tag",text:"Favorito"}):""),
+    el("div",{class:"body"},el("h3",{text:p.n}),el("div",{class:"row"},el("span",{class:"price",text:money(p.p)}),act)));
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];renderMenu();renderBar();if($("#sheet").classList.contains("on"))renderPanel()}
+const lines=()=>Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return{p,q:cart[id]}});
+const total=()=>lines().reduce((s,l)=>s+l.p.p*l.q,0);
+const count=()=>lines().reduce((s,l)=>s+l.q,0);
+function renderBar(){const n=count(),b=$("#open");b.hidden=!n;$("#cnt").textContent="Ver pedido ("+n+")";$("#sum").textContent=money(total())}
+
+function renderPanel(err){
+  const P_=$("#panel");
+  const close=el("button",{class:"sec",type:"button",text:"Seguir pidiendo",on:{click:closeSheet}});
+  if(view==="done"){P_.replaceChildren(...doneView());return}
+  if(!count()){P_.replaceChildren(el("h2",{text:"Tu pedido"}),el("p",{class:"empty",text:"Aún no agregas nada. Escoge algo del menú."}),close);return}
+  const f=(k,type)=>el("input",{type:type||"text",value:form[k],on:{input:e=>form[k]=e.target.value}});
+  const nodes=[el("h2",{text:"Tu pedido"}),
+    ...lines().map(l=>el("div",{class:"line"},el("div",{},el("b",{text:l.p.n}),el("span",{text:money(l.p.p)+" c/u"})),
+      el("div",{class:"qty"},el("button",{"aria-label":"Quitar uno",text:"−",on:{click:()=>chg(l.p.id,-1)}}),el("b",{text:l.q}),el("button",{"aria-label":"Agregar uno",text:"+",on:{click:()=>chg(l.p.id,1)}})))),
+    el("div",{class:"total"},el("span",{text:"Total"}),el("span",{text:money(total())})),
+    el("p",{text:"Servicio: "+SVC[svc]+(svc==="domicilio"?". El valor del domicilio se cotiza por WhatsApp.":"")}),
+    el("label",{text:"Tu nombre"}),f("nombre")];
+  if(svc==="local")nodes.push(el("label",{text:"Número de mesa"}),el("input",{type:"number",min:"1",value:mesa,on:{input:e=>mesa=e.target.value}}));
+  if(svc==="domicilio")nodes.push(el("label",{text:"Dirección y barrio"}),f("dir"));
+  nodes.push(el("label",{text:"Método de pago"}),el("select",{on:{change:e=>form.pago=e.target.value}},PAGO.map(x=>{const o=el("option",{value:x,text:x[0]+x.slice(1).toLowerCase()});if(x===form.pago)o.selected=true;return o})),
+    el("label",{text:"Observaciones (sin cebolla, salsas aparte…)"}),el("textarea",{rows:"2",on:{input:e=>form.obs=e.target.value}},form.obs),
+    el("p",{class:"err",role:"alert",text:err||""}),
+    el("button",{class:"go",type:"button",text:"Confirmar pedido",on:{click:confirmar}}),close);
+  P_.replaceChildren(...nodes);
+}
+function msg(){
+  const t=[`Hola, vengo de la página de Max Gordos. Mi pedido${pedidoId?" #"+pedidoId:""} (${SVC[svc]}${svc==="local"?", mesa "+mesa:""}):`];
+  lines().forEach(l=>t.push(`- ${l.q} x ${l.p.n}: ${money(l.p.p*l.q)}`));
+  t.push("Total: "+money(total()),"Nombre: "+form.nombre.trim());
+  if(svc==="domicilio")t.push("Dirección: "+form.dir.trim());
+  t.push("Pago: "+form.pago);if(form.obs.trim())t.push("Observaciones: "+form.obs.trim());
+  return t.join("\n");
+}
+async function confirmar(){
+  if(!form.nombre.trim())return renderPanel("Escribe tu nombre para continuar.");
+  if(svc==="local"&&!String(mesa).trim())return renderPanel("Indica el número de mesa.");
+  if(svc==="domicilio"&&!form.dir.trim())return renderPanel("Escribe la dirección de entrega.");
+  pedidoId=null;
+  try{
+    const r=await fetch("/api/pedidos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      servicio:svc,mesa:svc==="local"?Number(mesa):null,nombre:form.nombre.trim(),direccion:form.dir.trim(),pago:form.pago,obs:form.obs.trim(),
+      items:lines().map(l=>({id_producto:l.p.id,cantidad:l.q}))})});
+    const j=await r.json();
+    if(!r.ok)return renderPanel(j.error||"No pudimos guardar el pedido.");
+    pedidoId=j.id_pedido;
+  }catch(e){pedidoId=null}
+  view="done";renderPanel();
+}
+function doneView(){
+  const db={pedido:{id_mesa:svc==="local"?Number(mesa):null,estado:"RECIBIDO",metodo_pago:form.pago,observacion:form.obs.trim()||null,servicio:svc},
+    detalle_pedido:lines().map((l,i)=>({linea:i+1,id_producto:l.p.id,cantidad:l.q,precio_unitario:l.p.p}))};
+  return [el("h2",{text:"Pedido listo"}),el("p",{text:pedidoId?"Pedido #"+pedidoId+" guardado. Envíalo por WhatsApp para que lo preparen.":"Revisa el resumen y envíalo por WhatsApp para que lo preparen."}),
+    el("pre",{text:msg()}),
+    el("a",{class:"go",target:"_blank",rel:"noopener",href:"https://wa.me/"+WA+"?text="+encodeURIComponent(msg()),text:"Enviar por WhatsApp"}),
+    el("details",{},el("summary",{text:"Así se guardaría en la base de datos"}),el("pre",{text:JSON.stringify(db,null,2)})),
+    el("button",{class:"sec",type:"button",text:"Volver al pedido",on:{click:()=>{view="cart";renderPanel()}}}),
+    el("button",{class:"sec",type:"button",text:"Empezar un pedido nuevo",on:{click:()=>{for(const k in cart)delete cart[k];view="cart";renderMenu();renderBar();closeSheet()}}})];
+}
+function openSheet(){view="cart";$("#sheet").classList.add("on");renderPanel()}
+function closeSheet(){$("#sheet").classList.remove("on")}
+$("#open").addEventListener("click",openSheet);
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function readHash(){const m=/^#mesa-(\d{1,3})$/.exec(location.hash);if(m){mesa=m[1];svc="local"}renderTop()}
+addEventListener("hashchange",readHash);
+async function cargar(){
+  try{
+    const r=await fetch("/api/productos");if(!r.ok)throw new Error();
+    const d=await r.json();
+    P=d.map(x=>({id:x.id_producto,n:x.nombre,c:x.categoria,p:Number(x.precio),f:x.destacado==="S",d:x.disponible==="S"}));
+  }catch(e){/* sin API: se queda el menú de respaldo */}
+  renderMenu();
+}
+readHash();renderMenu();renderBar();cargar();
+</script>
+</body>
+</html>
