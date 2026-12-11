@@ -27,6 +27,15 @@ En **SQL Workshop > SQL Scripts**, en el mismo workspace y en este orden:
 | 9 | `scripts/09_disparadores.sql` | Tabla `auditoria` y disparadores `trg_pedido_validar` y `trg_pedido_auditar` |
 | 10 | `scripts/10_pruebas.sql` | Casos T01 a T06 y verificaciones V1 a V8; el error PLS-00302 del final (V3) es el esperado |
 
+## Códigos QR de las mesas
+
+Cada mesa tiene su código QR en `qr/` (`mesa_01.png` a `mesa_15.png`). Al escanearlo, el celular abre el menú de esa mesa en GitHub Pages:
+
+- Menú de una mesa: `https://briyitmu0-wq.github.io/QRSALCHIPAPA-BD/mesa/?mesa=QR-MG-01`
+- Hoja para imprimir los 15 QR: `https://briyitmu0-wq.github.io/QRSALCHIPAPA-BD/qr/`
+
+La página `mesa/index.html` usa los datos de `02_datos.sql` y aplica las mismas reglas que la base: solo muestra los platos que se pueden pedir (R02), cada línea va de 1 a 20 unidades (R03), calcula el total (R01) y no deja pedir en la mesa 15, que está INACTIVA (R05). No envía el pedido a Oracle: en la demostración el pedido se registra en APEX con `pkg_qrfoodie.agregar_linea`, y la página muestra esas llamadas.
+
 ## PostgreSQL (portabilidad, opcional)
 
 En el SQL Editor de Supabase o en el laboratorio NestJS con PGlite:
@@ -42,6 +51,8 @@ index.md            manual técnico (GitHub Pages)
 README.md           este archivo
 _config.yml         tema de GitHub Pages
 img/                imágenes del manual
+mesa/               menú por mesa que abre cada QR (GitHub Pages)
+qr/                 códigos QR de las 15 mesas y hoja para imprimir
 scripts/            00 a 06 y 08 a 10 (los mismos del ZIP entregado)
 postgres/           disparador de validación portado a PostgreSQL
 ```
